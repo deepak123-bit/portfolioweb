@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
+  <title>Spotify Clone - Mobile Responsive</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer" />
+<style>
+    * {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }   
+    
+    body {
+        background-image: url("https://media.istockphoto.com/id/1224390624/vector/dreamy-smooth-abstract-green-background.jpg?s=612x612&w=0&k=20&c=bEU9oNDcI5G8u_UOsmlzyMPN4LxxzbninWYhSSIITvU=");
+        background-size: cover;
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+    
+    /* Mobile-first navigation */
+    nav ul {
+        display: flex;
+        align-items: center;
+        list-style-type: none;
+        height: 60px;
+        background-color: black;
+        color: aliceblue;
+        padding: 0 15px;
+        flex-wrap: wrap;
+        position: relative;
+    }
+    
+    .brand {
+        display: flex;
+        align-items: center;
+        font-weight: bolder;
+        font-size: 1rem;
+        flex: 1;
+    }
+    
+    .brand img {
+        width: 35px;
+        padding: 0 5px;
+    }
+    
+    nav ul li {
+        padding: 0 10px;
+        font-size: 14px;
+    }
+    
+    #btn {
+        background-color: #1db954;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 12px;
+        margin-left: auto;
+    }
+    
+    #btn:hover {
+        background-color: #1ed760;
+    }
+    
+    /* Mobile responsive containers */
+    .container {
+        background-color: rgba(0, 0, 0, 0.85);
+        color: aliceblue;
+        margin: 15px auto;
+        width: 95%;
+        border-radius: 12px;
+        padding: 20px 15px;
+        overflow-x: hidden;
+    }
+    
+    /* Responsive image grid */
+    .block, .block2 {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    #img1 {
+        padding: 8px;
+        height: auto;
+        width: calc(33.33% - 10px);
+        min-width: 100px;
+        max-width: 140px;
+        border-radius: 15px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        object-fit: cover;
+    }
+    
+    #img1:hover {
+        border: 2px solid rgb(118, 118, 157);
+        transform: scale(1.05);
+    }
+    
+    #img2 {
+        padding: 10px;
+        height: auto;
+        width: calc(50% - 20px);
+        min-width: 140px;
+        border-radius: 15px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        object-fit: cover;
+    }
+    
+    #img2:hover {
+        border: 2px solid rgb(118, 118, 157);
+        transform: scale(1.03);
+    }
+    
+    h2 {
+        background-color: rgb(118, 118, 157);
+        color: black;
+        width: auto;
+        max-width: 300px;
+        text-align: center;
+        border-radius: 12px;
+        padding: 10px;
+        margin: 15px auto;
+        font-size: 1.2rem;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+    
+    h2:hover {
+        border: 2px solid rgb(89, 89, 158);
+        box-shadow: 0 5px 10px rgb(89, 89, 158);
+    }
+    
+    /* Song items - responsive */
+    .songItem {
+        height: auto;
+        min-height: 55px;
+        display: flex;
+        background-color: rgb(118, 118, 157);
+        width: 100%;
+        margin: 12px 0;
+        color: black;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom-right-radius: 17px;
+        border: 3px solid transparent;
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .songItem:hover {
+        border: 3px solid rgb(89, 89, 158);
+        box-shadow: 0 5px 10px rgb(89, 89, 158);
+        transform: translateX(5px);
+    }
+    
+    .songItem img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 10px;
+    }
+    
+    .songItem span {
+        flex: 1;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .timestamp {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    
+    .fa-circle-play, .fa-circle-pause {
+        cursor: pointer;
+        transition: transform 0.2s;
+        font-size: 1.8rem;
+    }
+    
+    .fa-circle-play:hover, .fa-circle-pause:hover {
+        transform: scale(1.1);
+    }
+    
+    /* Bottom player - responsive */
+    .bottom {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: black;
+        padding: 12px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: aliceblue;
+        flex-direction: column;
+        border-radius: 12px 12px 0 0;
+        z-index: 1000;
+    }
+    
+    .icons {
+        font-size: 1.5rem;
+        display: flex;
+        gap: 30px;
+        margin: 10px 0;
+    }
+    
+    .icons i {
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .icons i:hover {
+        transform: scale(1.1);
+    }
+    
+    #myProgressBar {
+        width: 100%;
+        max-width: 500px;
+        height: 5px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    
+    .songinfo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+    }
+    
+    .songinfo img {
+        border-radius: 10px;
+    }
+    
+    /* Image container popup - responsive */
+    #imagecontainer {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #184856, #abafb5);
+        border-radius: 15px;
+        padding: 20px;
+        width: 90%;
+        max-width: 350px;
+        color: aliceblue;
+        max-height: 80vh;
+        overflow-y: auto;
+        animation: fadeIn 0.3s ease-in-out;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    
+    #i-btn {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        position: fixed;
+        bottom: 100px;
+        right: 15px;
+        cursor: pointer;
+        z-index: 999;
+        border: 3px solid #1db954;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        transition: transform 0.2s;
+    }
+    
+    #i-btn:hover {
+        transform: scale(1.05);
+    }
+    
+    .item {
+        margin: 10px 0;
+        font-size: 16px;
+        border-bottom: 1px solid #444;
+        padding: 8px;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -45%);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+    }
+    
+    /* Responsive headings */
+    h1 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+    
+    /* Tablet and desktop improvements */
+    @media (min-width: 768px) {
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            padding: 30px;
+        }
+        
+        .songItem {
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        #img1 {
+            width: calc(16.66% - 15px);
+            max-width: 160px;
+        }
+        
+        #img2 {
+            width: calc(25% - 20px);
+            max-width: 250px;
+        }
+        
+        .brand {
+            font-size: 1.3rem;
+        }
+        
+        .brand img {
+            width: 48px;
+        }
+        
+        nav ul li {
+            font-size: 16px;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+        }
+        
+        .bottom {
+            position: sticky;
+            margin: 0 23px 23px 23px;
+            border-radius: 12px;
+        }
+        
+        #i-btn {
+            bottom: auto;
+            top: 80px;
+            right: 20px;
+        }
+    }
+    
+    /* For very small phones */
+    @media (max-width: 480px) {
+        .songItem span {
+            font-size: 12px;
+        }
+        
+        .timestamp {
+            font-size: 10px;
+            gap: 5px;
+        }
+        
+        .fa-circle-play, .fa-circle-pause {
+            font-size: 1.5rem;
+        }
+        
+        .icons {
+            gap: 20px;
+            font-size: 1.3rem;
+        }
+        
+        #img1 {
+            min-width: 80px;
+        }
+        
+        .brand {
+            font-size: 0.9rem;
+        }
+        
+        .brand img {
+            width: 28px;
+        }
+        
+        nav ul li {
+            font-size: 12px;
+            padding: 0 8px;
+        }
+        
+        #btn {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+    }
+    
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: #333;
+        border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #1db954;
+        border-radius: 10px;
+    }
+    
+    /* Hide duplicate elements */
+    .block, .block2 {
+        background-size: cover;
+        flex-direction: row;
+    }
+</style>
+<body>
+  <nav>
+    <ul>
+      <li class="brand"><img src="logo.png" alt="Spotify" onerror="this.src='https://via.placeholder.com/48?text=S'"/>Spotify</li>
+      <li>Home</li>
+      <li>About</li>
+      <button id="btn">Sign in</button>
+    </ul>
+  </nav>
+  
+  <img id="i-btn" src="singer.jpg" alt="Singer" onerror="this.src='https://via.placeholder.com/80?text=Singer'" />
+  
+  <div id="imagecontainer">
+    <h2>Arijit Singh</h2>
+    <div id="img">
+      <img id="img1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP4tiMaXDUnFUlhwby35c4vH2y1zt8ViAWVg&s" alt="palak-muchhal-singer">
+      <div class="item">Hamari Adhuri Kahani</div>
+      <div class="item">Maahi</div>
+      <div class="item">Tum Hi Ho</div>
+    </div>
+  </div>
+  
+  <div class="container">
+    <div class="songlist">
+      <h1>Best of NCS - No Copyright Sounds</h1>
+      <div id="songs">
+        <div class="block">
+          <img id="img1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP4tiMaXDUnFUlhwby35c4vH2y1zt8ViAWVg&s" alt="palak-muchhal-singer">
+          <img id="img1" src="https://img.etimg.com/thumb/width-1200,height-1200,imgsize-30524,resizemode-75,msid-99752680/news/new-updates/arijit-singh-birthday-revisiting-soulful-singers-journey-in-music-industry.jpg" alt="">
+          <img id="img1" src="https://images.tv9hindi.com/wp-content/uploads/2023/03/palak-muchhal-singer.jpg" alt="">
+          <h2>Play your Love Songs</h2>
+          <img id="img1" src="https://assets.mysticamusic.com/images/artist-photos/udit-narayan.jpg" alt="">
+          <img id="img1" src="https://i.scdn.co/image/ab67616d0000b27327d5313675cfe321ed326827" alt="">
+          <img id="img1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoWyY6DC98h0QV6GN6EE1ldcFMzdOocOpCBg&s" alt="">
+          <h2>Play Your favourite Songs</h2>  
+        </div> 
+        
+        <div class="songItem">
+          <img src="1.jpg" alt="cover" onerror="this.src='https://via.placeholder.com/40'"/>
+          <span>Heeriye</span>
+          <span class="songlistplay timestamp">05:34 
+            <i id="1" class="fa-solid fa-circle-play songItemPlay"></i>
+          </span>
+        </div>
+
+        <div class="songItem">
+          <img src="2.jpg" alt="cover" onerror="this.src='https://via.placeholder.com/40'"/>
+          <span>Maan meri jaan</span>
+          <span class="songlistplay timestamp">05:34 
+            <i id="2" class="fa-solid fa-circle-play songItemPlay"></i>
+          </span>
+        </div>
+        
+        <div class="songItem">
+          <img src="3.jpg" alt="cover" onerror="this.src='https://via.placeholder.com/40'"/>
+          <span>Maula Mere</span>
+          <span class="songlistplay timestamp">05:34 
+            <i id="3" class="fa-solid fa-circle-play songItemPlay"></i>
+          </span>
+        </div>
+        
+        <div class="songItem">
+          <img src="4.jpg" alt="cover" onerror="this.src='https://via.placeholder.com/40'"/>
+          <span>Hua main</span>
+          <span class="songlistplay timestamp">05:34 
+            <i id="4" class="fa-solid fa-circle-play songItemPlay"></i>
+          </span>
+        </div>
+        
+        <div class="songItem">
+          <img src="5.jpg" alt="cover" onerror="this.src='https://via.placeholder.com/40'"/>
+          <span>Ayat</span>
+          <span class="songlistplay timestamp">05:34 
+            <i id="5" class="fa-solid fa-circle-play songItemPlay"></i>
+          </span>
+        </div>
+        
+        <div class="songItem">
+          <img src="6.jpg" alt="cover" onerror="this.src='https://via.placeholder.com/40'"/>
+          <span>Kaun Tujhe</span>
+          <span class="songlistplay timestamp">05:34 
+            <i id="6" class="fa-solid fa-circle-play songItemPlay"></i>
+          </span>
+        </div>
+        
+        <div class="songItem">
+          <img src="7.jpg" alt="cover" onerror="this.src='https://via.placeholder.com/40'"/>
+          <span>Khel mandla</span>
+          <span class="songlistplay timestamp">05:34 
+            <i id="7" class="fa-solid fa-circle-play songItemPlay"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="songlist">
+      <div id="songs">
+        <div class="block2">
+          <img id="img2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRrvIiJxLUsVE_C9jKFMropiXrtUXaYwlbJQ&s" alt="deepak">
+          <img id="img2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwezXKHKcbVngeLyi8wzcDPsk7cIQtalV0Bw&s" alt="">
+          <img id="img2" src="https://i.scdn.co/image/ab67616d00001e02833b27aec9980de50d67cf87" alt="">
+          <img src="https://developer.spotify.com/images/guidelines/design/liking.svg" width="100%" style="max-width:200px" height="auto" alt="">
+          <img src="https://www.pngplay.com/wp-content/uploads/12/Spotify-Logo-Download-Free-PNG.png" width="100%" style="max-width:200px" height="auto" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bottom">
+    <input type="range" name="range" id="myProgressBar" min="0" max="100" value="0" />
+    <div class="icons">
+      <i class="fa-solid fa-backward-step" id="previous"></i>
+      <i class="fa-solid fa-circle-play" id="masterPlay"></i>
+      <i class="fa-solid fa-forward-step" id="next"></i>
+    </div>
+    <div class="songinfo">
+      <img src="https://i.pinimg.com/736x/5b/10/d7/5b10d7bb342b7eb3bc143d1faf39e8f5.jpg" width="40px" height="40px" style="border-radius: 10px;" alt="">
+      <img src="playing.gif" width="30px" alt="playing" onerror="this.style.display='none'"/>
+      <span id="currentSongName">Heeriye</span>
+    </div>
+  </div>
+
+  <script>
+    console.log("Welcome to Spotify - Mobile Responsive Version");
+
+    let songIndex = 0;
+    let audioElement = new Audio();
+    let masterPlay;
+    let myProgressBar;
+    let currentSongNameSpan;
+    
+    let songs = [
+        { songName: "Heeriye", filepath: "song/1.mp3", coverpath: "cover/1.jpg" },
+        { songName: "Maan meri jaan", filepath: "song/2.mp3", coverpath: "cover/2.jpg" },
+        { songName: "Maula Mere", filepath: "song/3.mp3", coverpath: "cover/3.jpg" },
+        { songName: "Hua main", filepath: "song/4.mp3", coverpath: "cover/4.jpg" },
+        { songName: "Ayat", filepath: "song/5.mp3", coverpath: "cover/5.jpg" },
+        { songName: "Kaun Tujhe", filepath: "song/6.mp3", coverpath: "cover/6.jpg" },
+        { songName: "Khel mandla", filepath: "song/7.mp3", coverpath: "cover/7.jpg" },
+    ];
+
+    document.addEventListener("DOMContentLoaded", function () {
+        masterPlay = document.getElementById('masterPlay');
+        myProgressBar = document.getElementById('myProgressBar');
+        currentSongNameSpan = document.getElementById('currentSongName');
+        
+        // Set first song
+        audioElement.src = songs[0].filepath;
+        currentSongNameSpan.textContent = songs[0].songName;
+
+        // Master play/pause
+        masterPlay.addEventListener('click', () => {
+            if (audioElement.paused || audioElement.currentTime <= 0) {
+                audioElement.play();
+                masterPlay.classList.remove('fa-circle-play');
+                masterPlay.classList.add('fa-circle-pause');
+            } else {
+                audioElement.pause();
+                masterPlay.classList.remove('fa-circle-pause');
+                masterPlay.classList.add('fa-circle-play');
+            }
+        });
+
+        // Update progress bar
+        audioElement.addEventListener('timeupdate', () => {
+            if (audioElement.duration) {
+                let progress = parseInt((audioElement.currentTime / audioElement.duration) * 100);
+                myProgressBar.value = progress;
+            }
+        });
+
+        // Seek functionality
+        myProgressBar.addEventListener('input', () => {
+            if (audioElement.duration) {
+                audioElement.currentTime = (myProgressBar.value * audioElement.duration) / 100;
+            }
+        });
+
+        // Small play buttons
+        Array.from(document.getElementsByClassName('songItemPlay')).forEach((element, idx) => {
+            element.setAttribute('data-index', idx);
+            element.addEventListener('click', (e) => {
+                e.stopPropagation();
+                makeAllPlays();
+                let index = parseInt(e.currentTarget.getAttribute('data-index'));
+                songIndex = index;
+                playSong(songIndex);
+                e.currentTarget.classList.remove('fa-circle-play');
+                e.currentTarget.classList.add('fa-circle-pause');
+            });
+        });
+
+        // Next button
+        document.getElementById('next').addEventListener('click', () => {
+            songIndex = (songIndex + 1) % songs.length;
+            playSong(songIndex);
+        });
+
+        // Previous button
+        document.getElementById('previous').addEventListener('click', () => {
+            songIndex = (songIndex - 1 + songs.length) % songs.length;
+            playSong(songIndex);
+        });
+
+        // Audio ended - play next
+        audioElement.addEventListener('ended', () => {
+            songIndex = (songIndex + 1) % songs.length;
+            playSong(songIndex);
+        });
+    });
+
+    function playSong(index) {
+        audioElement.src = songs[index].filepath;
+        audioElement.currentTime = 0;
+        audioElement.play();
+        masterPlay.classList.remove('fa-circle-play');
+        masterPlay.classList.add('fa-circle-pause');
+        
+        if (currentSongNameSpan) {
+            currentSongNameSpan.textContent = songs[index].songName;
+        }
+        
+        // Update active play button
+        makeAllPlays();
+        let activeButton = document.querySelector(`.songItemPlay[data-index='${index}']`);
+        if (activeButton) {
+            activeButton.classList.remove('fa-circle-play');
+            activeButton.classList.add('fa-circle-pause');
+        }
+    }
+
+    function makeAllPlays() {
+        Array.from(document.getElementsByClassName('songItemPlay')).forEach((element) => {
+            element.classList.remove('fa-circle-pause');
+            element.classList.add('fa-circle-play');
+        });
+    }
+
+    // Image container popup functionality
+    const ibutton = document.getElementById("i-btn");
+    const imagecontainer = document.getElementById("imagecontainer");
+
+    if (ibutton && imagecontainer) {
+        ibutton.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (imagecontainer.style.display === "block") {
+                imagecontainer.style.display = "none";
+            } else {
+                imagecontainer.style.display = "block";
+            }
+        });
+
+        // Close popup when clicking outside
+        document.addEventListener("click", (e) => {
+            if (imagecontainer.style.display === "block" && 
+                !imagecontainer.contains(e.target) && 
+                e.target !== ibutton) {
+                imagecontainer.style.display = "none";
+            }
+        });
+        
+        // Close button inside popup
+        let closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '✕';
+        closeBtn.style.cssText = 'position: absolute; top: 10px; right: 10px; background: #333; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 16px;';
+        closeBtn.onclick = () => { imagecontainer.style.display = "none"; };
+        imagecontainer.appendChild(closeBtn);
+    }
+  </script>
+</body>
+</html>

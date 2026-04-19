@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Netflix India</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+  <style>
+/* ═══════════════════════════
+   RESET & BASE
+═══════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{background:#000;color:#fff;overflow-x:hidden;}
+
+/* ═══════════════════════════
+   HERO BACKGROUND
+═══════════════════════════ */
+.hero-section{
+  background-image:
+    radial-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.85)),
+    url("https://assets.nflxext.com/ffe/siteui/vlv3/dadb130d-463b-4e5b-b335-038ed912059e/web_tall_panel/IN-en-20241118-TRIFECTA-perspective_19bdd42f-315f-4636-b5fb-3cabd8eb471c_large.jpg");
+  background-size:cover;
+  background-position:center top;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ═══════════════════════════
+   NAVBAR
+═══════════════════════════ */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 40px;
+  position:relative;
+  z-index:10;
+}
+.img-logo{
+  width:130px;height:50px;
+  background-image:url("https://loodibee.com/wp-content/uploads/Netflix-logo.png");
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  flex-shrink:0;
+}
+.btn-signin{
+  background-color:#e50914;
+  border:none;
+  border-radius:5px;
+  color:#fff;
+  padding:8px 20px;
+  font-size:14px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:box-shadow .3s;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.btn-signin:hover{box-shadow:0 5px 30px red;}
+
+/* ═══════════════════════════
+   HERO CONTENT
+═══════════════════════════ */
+.main-container{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px 60px;
+  text-align:center;
+  gap:20px;
+}
+.main-titles-container{
+  max-width:680px;
+  width:100%;
+}
+.Main-title{
+  font-size:clamp(1.6rem,5vw,3.2rem);
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:12px;
+  color:#fff;
+}
+.Main-subtitle{
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  color:#fff;
+  font-weight:400;
+  margin-bottom:10px;
+}
+.main-call{
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  color:#fff;
+  opacity:.9;
+}
+
+/* Email box */
+.main-email-container{
+  display:flex;
+  flex-direction:row;
+  width:100%;
+  max-width:600px;
+  background:#fff;
+  overflow:hidden;
+  border-radius:3px;
+}
+.Email-input{
+  flex:1;
+  border:none;
+  outline:none;
+  font-size:1rem;
+  padding:14px 16px;
+  min-width:0;
+  color:#333;
+}
+.btn-get{
+  background:#e50914;
+  color:#fff;
+  padding:14px 20px;
+  cursor:pointer;
+  font-size:clamp(0.8rem,1.5vw,1rem);
+  font-weight:600;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:background .3s;
+  display:flex;
+  align-items:center;
+}
+.btn-get:hover{background:#c40812;}
+
+/* ═══════════════════════════
+   TRENDING SECTION
+═══════════════════════════ */
+.trending-section{
+  background:#101010;
+  padding:20px 16px 0;
+}
+.tab{
+  display:flex;
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  padding:0 0 16px;
+}
+.text{
+  font-size:clamp(1.2rem,4vw,1.8rem);
+  color:#fff;
+  font-weight:bold;
+}
+.select-btn{
+  display:flex;
+  gap:10px;
+  flex-shrink:0;
+}
+.select-btn1,.select-btn2{
+  display:flex;
+  align-items:center;
+  border:1px solid #fff;
+  border-radius:25px;
+  background:#1c1719;
+  overflow:hidden;
+  height:38px;
+}
+.earth-logo,.cinema-logo{
+  padding:0 10px;
+  font-size:16px;
+  display:flex;
+  align-items:center;
+  color:#fff;
+  flex-shrink:0;
+}
+.button,.button2{
+  background:#e50914;
+  color:#fff;
+  border:none;
+  height:38px;
+  padding:0 12px;
+  font-size:13px;
+  cursor:pointer;
+  border-top-right-radius:22px;
+  border-bottom-right-radius:22px;
+  outline:none;
+}
+
+/* ═══════════════════════════
+   SCROLL CARDS
+═══════════════════════════ */
+.scroll-container{
+  display:flex;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  padding:10px 8px 24px;
+  gap:0;
+}
+.scroll-container::-webkit-scrollbar{display:none;}
+.scroll-item{
+  display:inline-flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  flex-shrink:0;
+  width:160px;
+  height:240px;
+  background-size:cover;
+  background-position:center;
+  background-color:#1a1a2e;
+  border-radius:10px;
+  margin:0 8px;
+  border:2px solid transparent;
+  font-size:2rem;
+  font-weight:bold;
+  color:#fff;
+  padding:10px;
+  text-shadow:0 2px 8px rgba(0,0,0,0.8);
+  cursor:pointer;
+  transition:border .3s,box-shadow .3s,transform .3s;
+}
+.scroll-item:hover{
+  border:2px solid #fff;
+  box-shadow:0 5px 24px rgba(255,255,255,0.3);
+  transform:scale(1.04);
+}
+
+/* Scroll arrows */
+.scroll-wrapper{position:relative;}
+.scroll-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.2);
+  color:#fff;font-size:20px;width:36px;height:36px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:5;
+  transition:background .3s;
+  user-select:none;
+}
+.scroll-arrow:hover{background:rgba(229,9,20,0.8);}
+.arrow-left{left:4px;}
+.arrow-right{right:4px;}
+
+/* ═══════════════════════════
+   FAQ SECTION
+═══════════════════════════ */
+.head-title{
+  background:#101010;
+  padding:40px 20px;
+}
+.title{
+  font-size:clamp(1.2rem,4vw,1.8rem);
+  color:#fff;
+  font-weight:bold;
+  margin-bottom:20px;
+  padding-left:4px;
+}
+.sub-container{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:30px;
+}
+.sub{
+  background:#272727;
+  color:#fff;
+  border-radius:10px;
+  font-size:clamp(0.85rem,2.5vw,1.1rem);
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+  transition:background .4s,box-shadow .4s;
+}
+.sub:hover{
+  background:#e50914;
+  box-shadow:0 5px 30px rgba(229,9,20,0.5);
+}
+.sub i{
+  margin-left:auto;
+  font-size:1.2rem;
+  transition:transform .3s;
+}
+.sub.open i{transform:rotate(45deg);}
+.faq-answer{
+  display:none;
+  background:#3d3d3d;
+  color:#ccc;
+  padding:16px 20px;
+  border-radius:0 0 10px 10px;
+  font-size:clamp(0.8rem,2vw,1rem);
+  line-height:1.6;
+  margin-top:-8px;
+  margin-bottom:8px;
+}
+.faq-answer.open{display:block;}
+
+.btn-star{display:flex;justify-content:center;margin-bottom:14px;}
+.btn-star button{
+  height:44px;padding:0 32px;
+  background:red;border-radius:22px;
+  color:#fff;border:none;
+  font-weight:bold;font-size:1rem;
+  cursor:pointer;
+  transition:box-shadow .3s;
+}
+.btn-star button:hover{box-shadow:0 5px 30px rgba(255,0,0,0.5);}
+.line{
+  text-align:center;color:#fff;
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  font-weight:bold;padding-bottom:10px;
+}
+
+/* ═══════════════════════════
+   FOOTER
+═══════════════════════════ */
+.foot-panel1{
+  background:#101010;
+  color:#aaa;
+  padding:30px 20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.foot-col{}
+.foot-col p{
+  font-weight:bold;color:#fff;
+  font-size:0.9rem;margin-bottom:12px;
+}
+.foot-col a{
+  display:block;
+  font-size:0.82rem;
+  color:#aaa;
+  text-decoration:none;
+  margin-bottom:10px;
+  transition:color .3s;
+  cursor:pointer;
+}
+.foot-col a:hover{color:#fff;}
+.foot{
+  background:#101010;
+  color:#aaa;
+  padding:10px 20px 20px;
+  font-size:0.82rem;
+  border-top:1px solid #333;
+}
+.foot a{color:#aaa;text-decoration:none;}
+
+/* ═══════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════ */
+@media(max-width:768px){
+  .navbar{padding:14px 20px;}
+  .img-logo{width:100px;height:40px;}
+  .main-container{padding:32px 16px 48px;}
+  .tab{flex-direction:column;align-items:flex-start;}
+  .scroll-item{width:140px;height:210px;font-size:1.6rem;}
+  .foot-panel1{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ═══════════════════════════
+   RESPONSIVE — MOBILE
+═══════════════════════════ */
+@media(max-width:520px){
+  .navbar{padding:12px 16px;}
+  .img-logo{width:88px;height:34px;}
+  .btn-signin{padding:7px 14px;font-size:12px;letter-spacing:.5px;}
+
+  .main-container{padding:28px 14px 44px;gap:16px;}
+  .Main-title{font-size:1.5rem;}
+  .Main-subtitle{font-size:0.95rem;}
+  .main-call{font-size:0.85rem;}
+
+  /* stack email box vertically */
+  .main-email-container{flex-direction:column;border-radius:4px;}
+  .Email-input{padding:13px 14px;font-size:0.9rem;border-bottom:1px solid #ddd;}
+  .btn-get{justify-content:center;padding:13px 14px;font-size:0.9rem;border-radius:0;}
+
+  .trending-section{padding:16px 12px 0;}
+  .tab{gap:10px;}
+  .select-btn{gap:8px;}
+  .button,.button2{padding:0 10px;font-size:12px;}
+
+  .scroll-item{width:120px;height:180px;margin:0 6px;font-size:1.4rem;padding:8px;}
+
+  .head-title{padding:28px 14px;}
+  .sub{padding:15px 16px;font-size:0.9rem;}
+  .btn-star button{height:40px;padding:0 24px;font-size:0.9rem;}
+
+  .foot-panel1{grid-template-columns:1fr 1fr;gap:16px;padding:24px 16px;}
+  .foot{padding:10px 16px 18px;}
+}
+
+/* ═══════════════════════════
+   RESPONSIVE — SMALL PHONE
+═══════════════════════════ */
+@media(max-width:360px){
+  .Main-title{font-size:1.3rem;}
+  .scroll-item{width:110px;height:165px;}
+  .foot-panel1{grid-template-columns:1fr;}
+  .select-btn{flex-direction:column;}
+}
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero-section">
+  <nav class="navbar">
+    <div class="img-logo"></div>
+    <button class="btn-signin">Sign In</button>
+  </nav>
+
+  <div class="main-container">
+    <div class="main-titles-container">
+      <h1 class="Main-title">Unlimited movies, TV shows and more</h1>
+      <h2 class="Main-subtitle">Starts at ₹149. Cancel anytime.</h2>
+      <p class="main-call">Ready to watch? Enter your email to create or restart your membership.</p>
+    </div>
+    <div class="main-email-container">
+      <input class="Email-input" type="email" placeholder="Email address"/>
+      <div class="btn-get">Get Started &rsaquo;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TRENDING ═══ -->
+<div class="trending-section">
+  <div class="tab">
+    <h2 class="text">Trending Now</h2>
+    <div class="select-btn">
+      <div class="select-btn1">
+        <div class="earth-logo"><i class="fa-solid fa-earth-europe"></i></div>
+        <select class="button">
+          <option value="india">India</option>
+          <option value="global">Global</option>
+        </select>
+      </div>
+      <div class="select-btn2">
+        <div class="cinema-logo"><i class="fa-solid fa-clapperboard"></i></div>
+        <select class="button2">
+          <option value="movies">Movies</option>
+          <option value="series">Series</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-wrapper">
+    <div class="scroll-arrow arrow-left" onclick="scrollCards(-1)">&#8249;</div>
+    <div class="scroll-container" id="scrollBox">
+      <div class="scroll-item" style='background-image:url("https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRCYUcEflbVKdKhYYQHKWgfoZEmb7fe9cGXUT4Czyrn6qb256wZ");'>1</div>
+      <div class="scroll-item" style='background-image:url("https://www.koimoi.com/wp-content/new-galleries/2024/07/stree-2.jpg");'>2</div>
+      <div class="scroll-item" style='background-image:url("https://m.media-amazon.com/images/M/MV5BOTdlZGE5YmUtZDE1Ny00NzUzLTg2YzYtNWYyMzgyNzRiY2EzXkEyXkFqcGc@._V1_.jpg");'>3</div>
+      <div class="scroll-item" style='background-image:url("https://i0.wp.com/www.socialnews.xyz/wp-content/uploads/2024/10/25/screenshot-2024-10-25-at-3-22-48-pm8019591.jpg?quality=80&zoom=1&ssl=1");'>4</div>
+      <div class="scroll-item" style='background-image:url("https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p27594621_v_v10_aa.jpg");'>5</div>
+      <div class="scroll-item" style='background-image:url("https://m.media-amazon.com/images/M/MV5BYmJlYjk1ZGMtMGUzYS00NWEwLTliNTktOTE3NzRjOGY1Mzg5XkEyXkFqcGc@._V1_.jpg");'>6</div>
+      <div class="scroll-item" style='background-image:url("https://m.media-amazon.com/images/M/MV5BYmJlYjk1ZGMtMGUzYS00NWEwLTliNTktOTE3NzRjOGY1Mzg5XkEyXkFqcGc@._V1_.jpg");'>7</div>
+      <div class="scroll-item" style='background-image:url("https://m.media-amazon.com/images/M/MV5BYmJlYjk1ZGMtMGUzYS00NWEwLTliNTktOTE3NzRjOGY1Mzg5XkEyXkFqcGc@._V1_.jpg");'>8</div>
+      <div class="scroll-item" style='background-image:url("https://m.media-amazon.com/images/M/MV5BYmJlYjk1ZGMtMGUzYS00NWEwLTliNTktOTE3NzRjOGY1Mzg5XkEyXkFqcGc@._V1_.jpg");'>9</div>
+    </div>
+    <div class="scroll-arrow arrow-right" onclick="scrollCards(1)">&#8250;</div>
+  </div>
+</div>
+
+<!-- ═══ FAQ ═══ -->
+<div class="head-title">
+  <div class="title">Frequently Asked Questions</div>
+  <div class="sub-container">
+    <div class="sub" onclick="toggleFaq(this)">
+      What is Netflix? <i class="fa-solid fa-plus"></i>
+      <div class="faq-answer">Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more on thousands of internet-connected devices.</div>
+    </div>
+    <div class="sub" onclick="toggleFaq(this)">
+      How much does Netflix cost? <i class="fa-solid fa-plus"></i>
+      <div class="faq-answer">Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month.</div>
+    </div>
+    <div class="sub" onclick="toggleFaq(this)">
+      Where can I watch? <i class="fa-solid fa-plus"></i>
+      <div class="faq-answer">Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device.</div>
+    </div>
+    <div class="sub" onclick="toggleFaq(this)">
+      How do I cancel? <i class="fa-solid fa-plus"></i>
+      <div class="faq-answer">Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks.</div>
+    </div>
+    <div class="sub" onclick="toggleFaq(this)">
+      What can I watch on Netflix? <i class="fa-solid fa-plus"></i>
+      <div class="faq-answer">Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.</div>
+    </div>
+    <div class="sub" onclick="toggleFaq(this)">
+      Is Netflix good for kids? <i class="fa-solid fa-plus"></i>
+      <div class="faq-answer">The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and movies in their own space.</div>
+    </div>
+  </div>
+
+  <div class="btn-star"><button>Get Started</button></div>
+  <div class="line">Create or restart your membership</div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="foot-panel1">
+  <div class="foot-col">
+    <p>Company</p>
+    <a>FAQ</a>
+    <a>Help Centre</a>
+    <a>Account</a>
+    <a>Media Centre</a>
+    <a>Investor Relations</a>
+  </div>
+  <div class="foot-col">
+    <p>Connect</p>
+    <a>Jobs</a>
+    <a>Terms of Use</a>
+    <a>Twitter</a>
+    <a>Instagram</a>
+  </div>
+  <div class="foot-col">
+    <p>Watch</p>
+    <a>Ways to Watch</a>
+    <a>Corporate Information</a>
+    <a>Only on Netflix</a>
+    <a>Speed Test</a>
+  </div>
+</div>
+<div class="foot"><a>Netflix India</a></div>
+
+<script>
+/* SCROLL CARDS */
+function scrollCards(dir){
+  document.getElementById('scrollBox').scrollBy({left:dir*280,behavior:'smooth'});
+}
+
+/* FAQ ACCORDION */
+function toggleFaq(el){
+  const ans = el.querySelector('.faq-answer');
+  const isOpen = el.classList.contains('open');
+  /* close all */
+  document.querySelectorAll('.sub').forEach(s=>{
+    s.classList.remove('open');
+    s.querySelector('.faq-answer').classList.remove('open');
+  });
+  /* open clicked if it was closed */
+  if(!isOpen){
+    el.classList.add('open');
+    ans.classList.add('open');
+  }
+}
+
+/* Touch swipe for scroll container */
+(function(){
+  const el=document.getElementById('scrollBox');
+  let startX=0;
+  el.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
+  el.addEventListener('touchend',e=>{
+    const diff=startX-e.changedTouches[0].clientX;
+    if(Math.abs(diff)>30) el.scrollBy({left:diff*2,behavior:'smooth'});
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
